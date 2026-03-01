@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ASG3 Voxel World</title>
+  <style>
+    body {
+      margin: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+    canvas {
+      display: block;
+      margin: 20px auto;
+      background-color: #87CEEB;
+      border: 2px solid #333;
+      cursor: pointer;
+    }
+    .info-box {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .controls {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #e8f4f8;
+      border-radius: 5px;
+    }
+    .controls h3 {
+      margin-top: 0;
+    }
+    .controls p {
+      margin: 5px 0;
+    }
+    #fps {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="info-box">
+    <h1>Assignment 4: Lighting and Normal Visualization</h1>
+    <p>
+      Name: Bay en Wang<br>
+      Email: baewang@ucsc.edu<br>
+      Assignment: Lighting
+    </p>
+  </div>
+
+  <canvas id="webgl" width="800" height="600">
+    Please use a browser that supports WebGL and HTML5 canvas.
+  </canvas> 
+  <div class="info-box controls">
+  <h3>💡 Lighting Controls</h3>
+
+  <button onclick="toggleLight()">Toggle Light</button>
+  <button onclick="toggleNormal()">Toggle Normal View</button>
+
+  <br><br>
+
+  <label>Light X:</label>
+  <input type="range" min="0" max="32" value="16" step="0.1"
+         oninput="updateLightX(this.value)">
+
+  <label>Light Y:</label>
+  <input type="range" min="0" max="10" value="5" step="0.1"
+         oninput="updateLightY(this.value)">
+
+  <label>Light Z:</label>
+  <input type="range" min="0" max="32" value="16" step="0.1"
+         oninput="updateLightZ(this.value)">
+</div>
+
+  <div class="info-box controls">
+    <h3>🎮 Controls</h3>
+    <p><strong>Movement:</strong></p>
+    <p>W - Move Forward | S - Move Backward</p>
+    <p>A - Move Left | D - Move Right</p>
+    
+    <p><strong>Camera Rotation:</strong></p>
+    <p>Q - Turn Left | E - Turn Right</p>
+    <p>Mouse - Click canvas and move mouse to look around</p>
+    
+    <p><strong>Block Editing (Simple Minecraft):</strong></p>
+    <p>Left Click - Add block in front</p>
+    <p>Right Click - Remove block in front</p>
+    
+    <p><strong>Other:</strong></p>
+    <p>ESC - Release mouse control</p>
+    
+    <div id="fps">FPS: --</div>
+    <div id="gameStatus" style="margin-top: 10px; font-size: 16px; font-weight: bold; color: #FFD700;">
+      🎯 Golden Blocks: 0/5
+    </div>
+  </div>
+
+  <div class="info-box" style="margin-top: 10px; background-color: #fff3cd; border-left: 4px solid #FFD700;">
+    <h3>🎮 Game Mission:</h3>
+    <p><strong>Collect all 5 golden blocks hidden in the world to win!</strong></p>
+    <p>Walk near a golden block to collect it. Good luck!</p>
+  </div>
+
+  <!-- WebGL Library Scripts -->
+  <script src="lib/webgl-utils.js"></script>
+  <script src="lib/webgl-debug.js"></script>
+  <script src="lib/cuon-utils.js"></script>
+  <script src="lib/cuon-matrix.js"></script>
+
+  <!-- Your Assignment 4 Script -->
+  <script src="asg4.js"></script>
+</body>
+</html>
